@@ -7,7 +7,7 @@ pipeline {
         DOCKER_NETWORK  = "focusflow-net"
         DB_CONTAINER    = "focusflow-db"
         APP_CONTAINER   = "focusflow-app"
-        APP_PORT        = "8080"
+        APP_PORT        = "3000"
         MONGODB_URI     = "mongodb://focusflow-db:27017/nextappdb"
         REPORT_DIR      = "test-results"
         EMAIL_RECIPIENT = "quraishaazam@gmail.com"
