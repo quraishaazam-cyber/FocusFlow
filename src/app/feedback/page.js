@@ -79,7 +79,7 @@ export default function FeedbackPage() {
           <h3 className="text-xl font-semibold mb-4">🌟 User Reviews</h3>
           {Array.isArray(reviews) && reviews.map((item) => (
             <div key={item._id} className="border-b py-4 animate-fade-in">
-              <p><strong>{item.name}:</strong> {item.rating}<br />"{item.review}"</p>
+              <p><strong>{item.name}:</strong> {item.rating}<br />&ldquo;{item.review}&rdquo;</p>
             </div>
           ))}
         </div>

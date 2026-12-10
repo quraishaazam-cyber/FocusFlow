@@ -1,3 +1,4 @@
+import os
 import unittest
 import time
 from selenium import webdriver
@@ -11,19 +12,26 @@ from webdriver_manager.chrome import ChromeDriverManager
 class FocusFlowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Set up Chrome options for headless mode
+        # Set up Chrome options for headless mode in Docker/CI
         chrome_options = Options()
-        chrome_options.add_argument("--headless")
+        chrome_options.add_argument("--headless=new")
         chrome_options.add_argument("--no-sandbox")
         chrome_options.add_argument("--disable-dev-shm-usage")
+        chrome_options.add_argument("--disable-gpu")
         chrome_options.add_argument("--window-size=1920,1080")
-        
+
+        chromedriver_path = os.environ.get("CHROMEDRIVER_PATH", "/usr/bin/chromedriver")
+        if os.path.exists(chromedriver_path):
+            service = Service(executable_path=chromedriver_path)
+        else:
+            service = Service(ChromeDriverManager().install())
+
         # Initialize the driver
-        cls.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=chrome_options)
-        cls.base_url = "http://localhost:3000"
+        cls.driver = webdriver.Chrome(service=service, options=chrome_options)
+        cls.base_url = os.environ.get("BASE_URL", "http://localhost:8080").rstrip("/")
         cls.driver.implicitly_wait(10)
         cls.wait = WebDriverWait(cls.driver, 15)
-        cls.test_email = f"test_{int(time.time())}@example.com"
+        cls.test_email = f"test_{int(time.time())}@focusflow-test.com"
         cls.test_password = "password123"
 
     @classmethod

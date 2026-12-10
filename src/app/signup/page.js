@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -73,12 +74,12 @@ export default function SignUpPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-pink-300 via-pink-100 to-indigo-300 text-gray-900 relative">
-      <a
+      <Link
         href="/"
         className="back-button absolute top-5 left-5 bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg text-sm inline-flex items-center no-underline z-50"
       >
         ← Home
-      </a>
+      </Link>
 
       <div className="signup-container bg-white p-8 rounded-xl shadow-lg w-full max-w-md border-t-4 border-pink-500">
         <h2 className="text-pink-500 font-bold text-2xl text-center mb-1">

@@ -1,0 +1,21 @@
+FROM python:3.11-slim
+
+# Install Chromium and ChromeDriver for headless Selenium testing
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    chromium \
+    chromium-driver \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements-selenium.txt .
+RUN pip install --no-cache-dir -r requirements-selenium.txt
+
+COPY selenium_tests.py .
+
+RUN mkdir -p /app/test-results
+
+ENV BASE_URL=http://focusflow-app:8080
+ENV CHROMEDRIVER_PATH=/usr/bin/chromedriver
+
+CMD ["pytest", "--junitxml=/app/test-results/report.xml", "-v", "selenium_tests.py"]

@@ -87,10 +87,10 @@ export default function Home() {
         <h2 className="text-4xl font-bold text-blue-500 mb-10">What Our Users Say</h2>
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="bg-white p-6 rounded-xl shadow-md">
-            <p className="text-lg text-gray-800">"FocusFlow helped me manage my studies efficiently! Highly recommended." – Noor</p>
+            <p className="text-lg text-gray-800">&ldquo;FocusFlow helped me manage my studies efficiently! Highly recommended.&rdquo; – Noor</p>
           </div>
           <div className="bg-white p-6 rounded-xl shadow-md">
-            <p className="text-lg text-gray-800">"AI study suggestions made my planning so much easier!" – Nayab</p>
+            <p className="text-lg text-gray-800">&ldquo;AI study suggestions made my planning so much easier!&rdquo; – Nayab</p>
           </div>
         </div>
       </section>

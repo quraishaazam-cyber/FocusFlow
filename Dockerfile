@@ -1,10 +1,20 @@
-
-FROM python:3.11
+FROM node:20-alpine
 
 WORKDIR /app
 
+# Install dependencies
+COPY package*.json ./
+RUN npm ci
+
+# Copy application source
 COPY . .
 
-RUN pip install -r requirements.txt
+# Build Next.js application
+RUN npm run build
 
-CMD ["python","app.py"]
+EXPOSE 8080
+
+ENV PORT=8080
+ENV NODE_ENV=production
+
+CMD ["npm", "start"]
